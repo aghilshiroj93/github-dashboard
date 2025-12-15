@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>GitHub Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Animasi untuk elemen */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.3);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+            }
+        }
+
+        /* Styling untuk scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+
+        /* Efek glassmorphism */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Efek gradien untuk stat cards */
+        .gradient-card-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-card-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .gradient-card-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .gradient-card-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        /* Efek hover untuk cards */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Animasi untuk entry elemen */
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+
+    <!-- ================= HEADER ================= -->
+    <header class="glass-effect shadow-md px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div class="flex items-center gap-3 animate-slide-in">
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 p-2 rounded-lg">
+                <i class="fab fa-github text-white text-xl"></i>
+            </div>
+            <h1 class="text-xl font-bold text-gray-800">GitHub <span class="text-indigo-600">Dashboard</span></h1>
+        </div>
+
+        <div class="relative w-1/3">
+            <input type="text" placeholder="Search repository..."
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 pl-12 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-transparent transition-all duration-300">
+            <i class="fas fa-search text-gray-400 absolute left-4 top-3.5"></i>
+        </div>
+
+        <div class="flex items-center gap-5">
+            <button class="relative text-gray-600 hover:text-gray-900 transition-colors duration-300">
+                <i class="far fa-bell text-xl"></i>
+                <span
+                    class="absolute -top-2 -right-2 bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="text-right">
+                    <p class="font-medium text-gray-800">Bro Agil</p>
+                    <p class="text-xs text-gray-500">Developer</p>
+                </div>
+                <div class="relative group">
+                    <img src="https://i.pravatar.cc/40?img=12"
+                        class="w-10 h-10 rounded-full border-2 border-white shadow cursor-pointer">
+                    <div class="absolute -bottom-2 -right-2 bg-green-500 w-4 h-4 rounded-full border-2 border-white">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+    <div class="flex">
+
+        <!-- ============ SIDEBAR ============ -->
+        <aside class="w-64 bg-gradient-to-b from-gray-900 to-gray-800 text-white min-h-screen p-6 shadow-xl">
+            <div class="mb-8 animate-slide-in">
+                <h2 class="text-lg font-semibold mb-2 flex items-center gap-2">
+                    <i class="fas fa-bars"></i> Navigation
+                </h2>
+                <p class="text-gray-400 text-sm">Manage your GitHub activities</p>
+            </div>
+
+            <nav class="space-y-2">
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 shadow-md transition-all duration-300 hover:shadow-lg">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-700 transition-all duration-300 group">
+                    <i class="far fa-folder text-gray-400 group-hover:text-white"></i>
+                    <span>Repositories</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-700 transition-all duration-300 group">
+                    <i class="fas fa-code-branch text-gray-400 group-hover:text-white"></i>
+                    <span>Pull Requests</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-700 transition-all duration-300 group">
+                    <i class="far fa-dot-circle text-gray-400 group-hover:text-white"></i>
+                    <span>Issues</span>
+                    <span class="ml-auto bg-red-500 text-white text-xs rounded-full px-2 py-1">5</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-700 transition-all duration-300 group">
+                    <i class="fas fa-cog text-gray-400 group-hover:text-white"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-700 transition-all duration-300 group">
+                    <i class="far fa-star text-gray-400 group-hover:text-white"></i>
+                    <span>Starred</span>
+                </a>
+            </nav>
+
+            <div class="mt-10 p-4 bg-gray-800 rounded-xl border border-gray-700">
+                <h3 class="font-medium mb-2">Storage Usage</h3>
+                <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                    <div class="bg-gradient-to-r from-green-400 to-teal-500 h-2 rounded-full w-3/4"></div>
+                </div>
+                <p class="text-xs text-gray-400">14.2 GB of 20 GB used</p>
+            </div>
+        </aside>
+
+        <!-- ============ CONTENT ============ -->
+        <main class="flex-1 p-6">
+            <!-- Welcome Card -->
+            <div
+                class="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-2xl shadow-lg border border-indigo-100 animate-fade-in">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-1">Welcome back, <span
+                                class="text-indigo-600">Bro Agil</span> 👋</h2>
+                        <p class="text-gray-600">Here's your GitHub activity summary for today</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl shadow">
+                        <p class="text-sm text-gray-500">Last login</p>
+                        <p class="font-medium">Today, 09:42 AM</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mt-4">
+                    <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg shadow-sm">
+                        <i class="fas fa-calendar-day text-indigo-500"></i>
+                        <span class="text-sm">Monday, 15 March 2023</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg shadow-sm">
+                        <i class="fas fa-clock text-indigo-500"></i>
+                        <span class="text-sm">12 commits today</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
+                <div class="gradient-card-1 text-white p-5 rounded-2xl shadow-lg hover-lift animate-fade-in"
+                    style="animation-delay: 0.1s">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm opacity-90">Repositories</p>
+                            <h3 class="text-2xl font-bold mt-2">23</h3>
+                            <p class="text-xs mt-2 opacity-80">+2 this month</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 p-3 rounded-xl">
+                            <i class="far fa-folder text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gradient-card-2 text-white p-5 rounded-2xl shadow-lg hover-lift animate-fade-in"
+                    style="animation-delay: 0.2s">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm opacity-90">Stars</p>
+                            <h3 class="text-2xl font-bold mt-2">145</h3>
+                            <p class="text-xs mt-2 opacity-80">+12 this week</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 p-3 rounded-xl">
+                            <i class="far fa-star text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gradient-card-3 text-white p-5 rounded-2xl shadow-lg hover-lift animate-fade-in"
+                    style="animation-delay: 0.3s">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm opacity-90">Commits</p>
+                            <h3 class="text-2xl font-bold mt-2">1,204</h3>
+                            <p class="text-xs mt-2 opacity-80">Active contributor</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 p-3 rounded-xl">
+                            <i class="fas fa-code-commit text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gradient-card-4 text-white p-5 rounded-2xl shadow-lg hover-lift animate-fade-in"
+                    style="animation-delay: 0.4s">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm opacity-90">Pull Requests</p>
+                            <h3 class="text-2xl font-bold mt-2">17</h3>
+                            <p class="text-xs mt-2 opacity-80">3 need review</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 p-3 rounded-xl">
+                            <i class="fas fa-code-branch text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Repositories & Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+                <!-- Recent Repositories -->
+                <div class="lg:col-span-2 glass-effect p-6 rounded-2xl shadow-lg animate-fade-in"
+                    style="animation-delay: 0.5s">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800">Recent Repositories</h3>
+                        <button
+                            class="text-sm text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-2">
+                            View All <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="text-left text-gray-500 border-b">
+                                    <th class="py-3 font-medium">Repository</th>
+                                    <th class="py-3 font-medium">Language</th>
+                                    <th class="py-3 font-medium">Updated</th>
+                                    <th class="py-3 font-medium">Stars</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="bg-indigo-100 p-2 rounded-lg">
+                                                <i class="fab fa-github text-indigo-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-800">Damkar-app</p>
+                                                <p class="text-xs text-gray-500">Public • Fire management system</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span
+                                            class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">PHP</span>
+                                    </td>
+                                    <td class="text-gray-600">2 days ago</td>
+                                    <td>
+                                        <div class="flex items-center gap-1">
+                                            <i class="far fa-star text-yellow-500"></i>
+                                            <span class="font-medium">12</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="bg-red-100 p-2 rounded-lg">
+                                                <i class="fab fa-laravel text-red-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-800">SkripsiOk</p>
+                                                <p class="text-xs text-gray-500">Private • Thesis management</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span
+                                            class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">Laravel</span>
+                                    </td>
+                                    <td class="text-gray-600">5 days ago</td>
+                                    <td>
+                                        <div class="flex items-center gap-1">
+                                            <i class="far fa-star text-yellow-500"></i>
+                                            <span class="font-medium">8</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="bg-yellow-100 p-2 rounded-lg">
+                                                <i class="fab fa-js text-yellow-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-800">Web-Donasi</p>
+                                                <p class="text-xs text-gray-500">Public • Donation platform</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span
+                                            class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium">JavaScript</span>
+                                    </td>
+                                    <td class="text-gray-600">1 week ago</td>
+                                    <td>
+                                        <div class="flex items-center gap-1">
+                                            <i class="far fa-star text-yellow-500"></i>
+                                            <span class="font-medium">20</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors duration-200">
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="bg-green-100 p-2 rounded-lg">
+                                                <i class="fab fa-python text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-800">AI-Chatbot</p>
+                                                <p class="text-xs text-gray-500">Public • Machine learning project</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span
+                                            class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">Python</span>
+                                    </td>
+                                    <td class="text-gray-600">3 days ago</td>
+                                    <td>
+                                        <div class="flex items-center gap-1">
+                                            <i class="far fa-star text-yellow-500"></i>
+                                            <span class="font-medium">34</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="glass-effect p-6 rounded-2xl shadow-lg animate-fade-in" style="animation-delay: 0.6s">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-6">Recent Activity</h3>
+
+                    <div class="space-y-5">
+                        <div class="flex gap-3">
+                            <div class="bg-indigo-100 p-2 rounded-lg h-fit">
+                                <i class="fas fa-code-commit text-indigo-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800">Pushed to <span
+                                        class="text-indigo-600">Damkar-app</span></p>
+                                <p class="text-sm text-gray-500">Updated fire detection algorithm</p>
+                                <p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div class="bg-green-100 p-2 rounded-lg h-fit">
+                                <i class="fas fa-star text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800">Starred <span
+                                        class="text-indigo-600">vuejs/vue</span></p>
+                                <p class="text-sm text-gray-500">The Progressive JavaScript Framework</p>
+                                <p class="text-xs text-gray-400 mt-1">1 day ago</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div class="bg-purple-100 p-2 rounded-lg h-fit">
+                                <i class="fas fa-code-branch text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800">Opened PR on <span
+                                        class="text-indigo-600">SkripsiOk</span></p>
+                                <p class="text-sm text-gray-500">Added user authentication module</p>
+                                <p class="text-xs text-gray-400 mt-1">2 days ago</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div class="bg-blue-100 p-2 rounded-lg h-fit">
+                                <i class="fas fa-exclamation-circle text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800">Issue closed on <span
+                                        class="text-indigo-600">Web-Donasi</span></p>
+                                <p class="text-sm text-gray-500">Fixed payment gateway integration</p>
+                                <p class="text-xs text-gray-400 mt-1">3 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        class="w-full mt-6 py-3 text-center text-indigo-600 font-medium border border-indigo-200 rounded-xl hover:bg-indigo-50 transition-colors duration-300">
+                        View All Activity
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-8 text-center text-gray-500 text-sm">
+                <p>GitHub Dashboard • Made with <i class="fas fa-heart text-red-500"></i> by Bro Agil • © 2023</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript untuk interaksi -->
+    <script>
+        // Animasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function () {
+            // Efek hover untuk stat cards
+            const statCards = document.querySelectorAll('.hover-lift');
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function () {
+                    this.style.transform = 'translateY(-5px)';
+                });
+
+                card.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Efek notifikasi bell
+            const bellBtn = document.querySelector('.fa-bell');
+            bellBtn.addEventListener('click', function () {
+                this.classList.remove('far');
+                this.classList.add('fas');
+                this.style.animation = 'pulseGlow 1s';
+
+                setTimeout(() => {
+                    this.classList.remove('fas');
+                    this.classList.add('far');
+                }, 3000);
+            });
+
+            // Efek pencarian fokus
+            const searchInput = document.querySelector('input[type="text"]');
+            searchInput.addEventListener('focus', function () {
+                this.parentElement.classList.add('ring-2', 'ring-indigo-300');
+                this.parentElement.classList.remove('ring-0');
+            });
+
+            searchInput.addEventListener('blur', function () {
+                this.parentElement.classList.remove('ring-2', 'ring-indigo-300');
+            });
+        });
+    </script>
+</body>
+
+</html>
